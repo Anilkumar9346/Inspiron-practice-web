@@ -1,0 +1,23 @@
+<div class="product-card" *ngIf="productData">
+  <div class="image-section">
+    <img [src]="productData.image" [alt]="productData.title" />
+  </div>
+
+  <div class="details-section">
+    <h2 class="title">{{ productData.title }}</h2>
+    <p class="description">{{ productData.description }}</p>
+
+    <div class="category">
+      Category: <span>{{ productData.category }}</span>
+    </div>
+
+    <div class="rating">
+      ⭐ {{ productData.rating.rate | currency:'INR':'symbol' }}
+      <span class="count">({{ productData.rating.count }} reviews)</span>
+    </div>
+
+    <div class="price">${{ productData.price }}</div>
+
+    <button class="buy-btn">Buy Now</button>
+  </div>
+</div>

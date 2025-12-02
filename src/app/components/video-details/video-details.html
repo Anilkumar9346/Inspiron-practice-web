@@ -1,0 +1,27 @@
+<div class="video-details-container">
+    <app-header></app-header>
+    <div >
+        <h1>VideoDetails Component</h1>
+        <div class="video-card">
+            <div *ngIf="videoData; else loading">
+                <div class="video-container">
+                    <video id="videoPlayer" width="800" height="450" controls>
+                        <source [src]="videoData.videoUrl" type="video/mp4" class="thumbnail-main-image">
+                    </video>
+                    <div class="video-info">
+                        <img [src]="videoData.thumbnailUrl" alt="Channel Image" class="thumbnail--image-circle">
+                        <p>{{videoData.subscriber }}</p>
+                        <p style="margin-left:10px ;"> {{videoData.views}} Views</p>
+                    </div>
+                </div>
+            </div>
+            <ng-template #loading>
+                <div class="loader-overlay">
+                    <div class="loader">
+                    </div>
+                </div>
+            </ng-template>
+        </div>
+
+    </div>
+</div>

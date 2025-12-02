@@ -1,0 +1,44 @@
+<div class="wrapper" *ngIf="userData">
+  <div class="details-card">
+
+    <!-- Left: Profile Image -->
+    <div class="img-section userData-img-box">
+      <img [src]="userData.image" [alt]="userData.firstName" />
+    </div>
+
+    <!-- Right: userData Info -->
+    <div class="info-section">
+      <h2 class="title">{{ userData.firstName }} {{ userData.lastName }}</h2>
+
+      <p class="description">
+        {{ userData.gender | titlecase }}, Age {{ userData.age }}
+      </p>
+
+      <div class="category">
+        Email: <span>{{ userData.email }}</span>
+      </div>
+
+      <div class="category">
+        Phone: <span>{{ userData.phone }}</span>
+      </div>
+
+      <div class="category">
+        City: <span>{{ userData.address.city }}</span>
+      </div>
+
+      <div class="category">
+        Company: <span>{{ userData.company.name }}</span>
+      </div>
+
+      <div class="category">
+        Role: <span>{{ userData.role }}</span>
+      </div>
+
+      <div class="rating">
+        Blood Group: <span class="count">{{ userData.bloodGroup }}</span>
+      </div>
+
+      <button class="buy-btn">View Profile</button>
+    </div>
+  </div>
+</div>

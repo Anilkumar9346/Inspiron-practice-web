@@ -1,0 +1,20 @@
+<div class="product-card" *ngIf="videoItem" [routerLink]="['/products', videoItem.id]"
+>
+  <div class="image-section">
+    <img [src]="videoItem.image" [alt]="videoItem.title" />
+  </div>
+
+  <div class="details-section">
+    <h2 class="title">{{ videoItem.title }}</h2>
+    <div class="category">
+      Category: <span>{{ videoItem.category | titlecase}}</span>
+    </div>
+
+    <div class="rating">
+      ⭐ {{ videoItem.rating.rate}}
+      <span class="count">({{ videoItem.rating.count }})</span>
+    </div>
+
+    <div class="price">{{ videoItem.price  | currency:'INR':'symbol'  }}</div>
+  </div>
+</div>

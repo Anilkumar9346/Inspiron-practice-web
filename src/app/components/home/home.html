@@ -1,0 +1,100 @@
+<div class="home-container">
+    <app-header></app-header>
+    <h3>You have Logged In Successfully</h3>
+    <h1 class="multi">Welcome To Inspiron Labs</h1>
+    <div>
+        <div class="videos-total-container">
+            <div>
+                <div *ngIf="apiStatus == 'IN_PROGRESS' ; else videosLoaded" class="loader-overlay">
+                    <div class="loader">
+                    </div>
+                </div>
+                <ng-template #videosLoaded>
+                    <h3 style="background:linear-gradient(to right , #b9d9b2,#145705);padding: 10px;">View Our Products</h3>
+                    <div class="search-box-and-filter-container">
+
+                        <div style="display: flex;">
+                            <div class="search-box">
+                                <input type="text" placeholder="Search products..." (input)="onSearch($event)" [value]="searchText"/>
+                                <button (click)="onClickSearch()">Search</button>
+                            </div>
+                            <div class="filter-container">
+                                <div style="display: flex; justify-content: flex-end;">
+                                    <span>Filter</span>
+                                    <img [src]="isFilterBtnClicked ? 'https://cdn-icons-png.flaticon.com/128/130/130906.png' : 'https://cdn-icons-png.flaticon.com/512/2985/2985150.png' " alt="arrow-down" class="arrow-down-icon" (click)="onClickFilter()"/>
+                                </div>
+                                <div class="overlay">
+                                    <div class="filter-box" *ngIf="isFilterBtnClicked">
+
+                                        <!-- CATEGORY FILTER -->
+                                        <h3>Category</h3>
+                                        <label *ngFor = "let category of categories">
+                                            <input type="checkbox" [checked]="category.checked" (change) = "onClickCategoryItem($event)" [value] = "category.name">
+                                            {{ category.name }}
+                                        </label>
+
+                                        <!-- PRICE FILTER -->
+                                        <h3>Price</h3>
+                                        <label *ngFor = "let price of prices" (change) = "onClickPriceItem($event)" >
+                                            <input type="checkbox" [checked]="price.checked" [value]="price.name" >
+                                            {{ price.name }}
+                                        </label>
+
+                                        <!-- RATING FILTER -->
+                                        <h3>Rating</h3>
+                                        <label *ngFor = "let rating of ratings" (change) = "onClickRatingItem($event)" >
+                                            <input type="checkbox" [checked]="rating.checked"   [value]="rating.name" >
+                                            {{ rating.name }}
+                                        </label>
+                                        <div class="apply-clear-btns-container">
+                                            <button (click) = "onClickApplyFiltersBtn()">Apply</button>
+                                            <button (click) = "onClickClearFiltersBtn()">Clear</button>
+                                        </div>
+                                    </div>
+                                <!-- <div class="filters-box" *ngIf="isFilterBtnClicked">
+                                    <div class="filter-item">Category</div>
+                                    <div class="filter-item">Price</div>
+                                    <div class="filter-item">Rating</div>
+                                </div> -->
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="video-all-items-container">
+                        <div  *ngIf="filteredvideosDataArray.length > 0; else productNotFound" class="all-products-container">
+                            <div *ngFor="let video of filteredvideosDataArray"> 
+                                <app-video-item [videoItem]="video"></app-video-item>
+                            </div>
+                        </div>
+                        <ng-template #productNotFound>
+                            <div>
+                                <img src="https://img.freepik.com/free-vector/hand-drawn-no-data-concept_52683-127823.jpg?t=st=1764249250~exp=1764252850~hmac=66d1ae19e9cc31d8f266f596aa5e3f089232883fb4b32064ca3f55491482370d&w=2000" alt = "Not-Found" class="products-not-found-image">
+                                <h1>The products that You are looking for Not Found..</h1>
+                                <h3>Please Enter the product</h3>
+                            </div>
+                        </ng-template>
+
+                    </div>
+                </ng-template>
+
+            </div>
+        </div>
+        <div class="users-total-conatainer">
+            <div>
+                <div *ngIf="usersDataArray.length == 0 ; else usersLoaded" class="loader-overlay">
+                    <div class="loader">
+                    </div>
+                </div>
+                <ng-template #usersLoaded>
+                    <h3 style="background:linear-gradient(to right , #b9d9b2,#145705);padding: 10px;">View Our Users</h3>
+                </ng-template>
+            </div>
+            <div class="video-all-items-container">
+                <div *ngFor="let user of usersDataArray"> 
+                    <app-user-item [userItem]="user"></app-user-item>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
